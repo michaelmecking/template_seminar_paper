@@ -1,4 +1,4 @@
-%%********************************************************************
+%%-----------------------------------------------------------------------------
 %% Technische Hochschule Ingolstadt 
 %%
 %% To be used as style template for seminar papers in the 
@@ -6,49 +6,59 @@
 %% Faculty of Electrical Engineering and Information Technology
 %%
 %% by Prof. Dr.-Ing. Michael Mecking  
-%% based on a style file by Prof. Dr.-Ing. Munir Georges
-%%********************************************************************
+%%-----------------------------------------------------------------------------
 
 \documentclass[11pt, titlepage, english, a4paper]{article}
 
 \usepackage[top=1.2in, bottom=1.4in, inner=1.1in, outer=1.1in]{geometry}
 
-\usepackage[utf8]{inputenc}
-\usepackage[english]{babel}         %% an English document with English setting and hyphanation
-\usepackage{algorithmic}            %% number of commands for typesetting popular algorithmic constructs
-\usepackage{listings}               %% typeset programs (programming code) within LaTeX
-\usepackage{longtable}              %% write tables that continue to the next page
-\usepackage{float}                  %% prevents repositioning of tables using [H]
-\usepackage{fancyhdr,lipsum}        %% control of headers and footers 
-\usepackage{lmodern}                %% modern font family 
-\usepackage[T1]{fontenc}            %% 8-bit font encoding... more glyphs... easier copy&paste from the output (pdf) files
 
-\usepackage{amsmath,bm}             %% ams math symbols
-\usepackage{amsbsy}                 %% bold mathematics symbols where appropriate fonts exist
-\usepackage{amsfonts}
-\usepackage{amssymb}
-\usepackage{eulervm}                %% Don Knuth's beautiful (my favourite!) math font
-\usepackage{fixmath}                %% uppercase Greek be typeset in italic style
+\usepackage[utf8]{inputenc}         %% Support for UTF-8 input encoding
+\usepackage[T1]{fontenc}            %% 8-bit font encoding... more glyphs... 
+                                    %% easier copy & paste from the output PDF
+\usepackage[english]{babel}         %% English document with English settings
+\usepackage{fancyhdr,lipsum}        %% Control of headers and footers
+\usepackage{lmodern}                %% Modern font family
 
-\usepackage[pdftex]{graphicx}
-\usepackage[pdftex]{xcolor}
-\usepackage[autostyle]{csquotes}    %% quotation according to language requirements
-\usepackage{units}
-\usepackage{hhline}
-\usepackage{titling}
-\usepackage{blindtext}
-\usepackage{multirow}
-\usepackage{lastpage}
-\usepackage{afterpage}
-\usepackage{hyperref}               %% hypertext in LaTeX
+\usepackage{algorithmic}            %% Number of commands for typesetting popular algorithmic constructs
+\usepackage{listings}               %% Typeset programming code within LaTeX
+\usepackage{longtable}              %% Write tables that continue to the next page
+\usepackage{float}                  %% Prevents repositioning of tables using [H]
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath,bm}             %% AMS math symbols and bold math
+\usepackage{amsbsy}                 %% Bold mathematics symbols where appropriate fonts exist
+\usepackage{amsfonts}               %% Additional mathematical fonts
+\usepackage{amssymb}                %% Extra mathematical symbols
+\usepackage{eulervm}                %% Don Knuth's beautiful (my favorite!) font
+\usepackage{fixmath}                %% Uppercase Greek be typeset in italic style
+
+\usepackage[pdftex]{graphicx}       %% Include graphics in PDF mode
+\usepackage[pdftex]{xcolor}         %% Handle colors in PDF mode
+\usepackage[autostyle]{csquotes}    %% Quotation according to language requirements
+\usepackage{units}                  %% Proper spacing for units
+\usepackage{hhline}                 %% More control over table border lines
+\usepackage{titling}                %% Control over document title elements
+\usepackage{blindtext}              %% Generate dummy text
+\usepackage{multirow}               %% Multi-row cells in tables
+\usepackage{lastpage}               %% Reference the last page of the document
+\usepackage{afterpage}              %% Defer command execution to new page
+\usepackage{hyperref}               %% Hypertext in LaTeX (clickable links)
+
+
+%%-----------------------------------------------------------------------------
 %%  TikZ setup
 \usepackage{tikz}                   %% add more libraries if needed
-\usetikzlibrary{arrows,automata,shadows,positioning,decorations.pathreplacing,matrix,calc,%
-backgrounds,patterns,shapes,shapes.gates.logic.IEC,intersections,through}
+\usetikzlibrary{arrows,automata,shadows,positioning,decorations.pathreplacing,%
+    matrix,calc,backgrounds,patterns,shapes,shapes.gates.logic.IEC,%
+    intersections,through}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%-----------------------------------------------------------------------------
+%% some common abbreviations using better LaTeX formatting
+\newcommand{\ie}{i.e., }
+\newcommand{\eg}{e.g., }
+\newcommand{\etc}{etc.\@ }
+
+%%-----------------------------------------------------------------------------
 %%  Definition of mathematical functions/operators for simpler syntax
 \DeclareMathOperator{\sign}{sign}
 \DeclareMathOperator{\Mod}{mod}
@@ -65,39 +75,40 @@ backgrounds,patterns,shapes,shapes.gates.logic.IEC,intersections,through}
 \DeclareMathOperator{\argmin}{arg\,min}
 \DeclareMathOperator{\argmax}{arg\,max}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%-----------------------------------------------------------------------------
 %%  use the provided LaTeX-style file for your seminar paper
 \input{style.tex}
 \renewcommand{\arraystretch}{1.2}       %% space between lines in tables
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%-----------------------------------------------------------------------------
+%%  modify accordingly
 \title{Title of Your Seminar Paper \\   %
     (Not too long!)}                    %% <= Title of your seminar paper
-\shorttitle{Short Title in Header}      %% <= (short) title for header
+\shorttitle{(Short) Title in Header}    %% <= (short) title used in header
 \author{FirstName LastName}             %% <= your name 
 \supervisor{Prof. Dr.-Ing. Michael Mecking}
 
 
-%% OK, let's go
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%-----------------------------------------------------------------------------
+%%  OK, let's go
 \begin{document}
-%   \afterpage{\blankpage}  %% optional for additional blank page
+    %\afterpage{\blankpage}  %% optional for additional blank page
     \maketitle
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-%   \afterpage{\blankpage} % optional for additional blank page
+%%-----------------------------------------------------------------------------
+    %\afterpage{\blankpage} % optional for additional blank page
     \input{abstract.tex}    %% <= write your abstract
     \thispagestyle{empty}
     \newpage
     
-%   \afterpage{\blankpage}  %% optional for additional blank page
+    %\afterpage{\blankpage}  %% optional for additional blank page
     \tableofcontents
     \thispagestyle{empty}
     \newpage
     \setcounter{page}{1}
     
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%-----------------------------------------------------------------------------
     \input{section1.tex}    %% <= write sections of seminar paper
     \input{section2.tex}    
     \input{section3.tex}        
@@ -106,15 +117,16 @@ backgrounds,patterns,shapes,shapes.gates.logic.IEC,intersections,through}
     \input{section6.tex}
     \input{section7.tex}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%-----------------------------------------------------------------------------
     \newpage
     \addcontentsline{toc}{section}{References}
     \bibliographystyle{IEEEtran}
     \bibliography{references}      %% <= add your references.bib
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%-----------------------------------------------------------------------------
     \newpage
     \appendix
     \input{appendix}        %% <= appendices if needed, uncomment otherwise 
-    \input{declaration}     %% <= you have to sign this! 
+    \input{affidavit}       %% <= you have to sign this! 
+
 \end{document}
