@@ -1,16 +1,12 @@
-%%********************************************************************
+%%-----------------------------------------------------------------------------
 %% Technische Hochschule Ingolstadt 
 %%
-%% author: Prof. Dr.-Ing. Michael Mecking  
-%% based on Prof. Dr.-Ing. Munir Georges' 2021 style file.
-%%
 %% To be used as style template for seminar papers in the 
-%% E-faculty Master's Programme 
-%% AI Engineering of Autonomous Systems
-%%********************************************************************
+%% E-faculty Master's Programme AI Engineering of Autonomous Systems
+%% by: Prof. Dr.-Ing. Michael Mecking  
+%%-----------------------------------------------------------------------------
 
 \fancyhf{}
-
 \renewcommand{\headrulewidth}{0.1pt}
 %\fancyhead[RO]{\nouppercase{\rightmark}}
 \fancyhead[RO]{\includegraphics[width=0.5cm]{thi_logo_b_RGB.png} }
@@ -52,34 +48,34 @@
 
 \def\maketitle{
     \begin{titlepage}
-    \hfill \includegraphics[clip=,scale=.2]{thi_logo_b_RGB.png}
-    \vspace*{4ex}
-	\begin{center}
-		{\LARGE \textsc{Technische Hochschule Ingolstadt}} \\[3.5ex]
-		{\Large Faculty for Electrical Engineering and \\
-          Information Technology\\[2ex]
-          \rule[4pt]{1.6in}{2pt} \quad Scientific Seminar \quad \rule[4pt]{1.6in}{2pt}\\
-		  Master's Programme AI Engineering of Autonomous Systems\\}
-	\end{center}
-    \vspace*{2ex}
-    \begin{center}
-        {\Huge \textbf{~\\
-        \@title} \\}
-    \end{center}
-    \vspace*{2ex}
-    \begin{center}
-  	    {\huge \textsc{\@subtitle} \\[3ex] }
-        {\Large \@author  \\}
-    \end{center}
-    \vspace*{\fill}
-	\begin{flushleft}
-        {\large
-		\begin{tabular}{ r l }
-         Supervisor: & \@supervisor \\ 
-         Date: & \today
-        \end{tabular}
-        }
-	\end{flushleft}	
+        \hfill 
+        \includegraphics[clip=,scale=.2]{thi_logo_b_RGB.png}
+        \vspace*{4ex}
+	    \begin{center}
+		    {\LARGE \textsc{Technische Hochschule Ingolstadt}} \\[3.5ex]
+		    {\Large Faculty for Electrical Engineering and \\
+            Information Technology\\[2ex]
+            \rule[4pt]{1.6in}{2pt} \quad Scientific Seminar \quad \rule[4pt]
+                {1.6in}{2pt}\\
+		    Master's Programme AI Engineering of Autonomous Systems\\}
+	    \end{center}
+        \vspace*{2ex}
+        \begin{center}
+            {\Huge \textbf{~\\ \@title} \\}
+        \end{center}
+        \vspace*{2ex}
+        \begin{center}
+  	        {\huge \textsc{\@subtitle} \\[3ex] }
+            {\Large \@author  \\}
+        \end{center}
+        \vspace*{\fill}
+	    \begin{flushleft}
+            {\large
+		    \begin{tabular}{ r l }
+                Supervisor: & \@supervisor \\ 
+                Date: & \today
+            \end{tabular}}
+	    \end{flushleft}	
     \end{titlepage}%
 }
 
@@ -87,11 +83,11 @@
 % define \theshorttitle to what is given
 \newcommand\shorttitle[1]{\renewcommand\@shorttitle{#1}}
 
-\lhead{\@shorttitle}
+\lhead{\rightmark}
 \renewcommand{\footrulewidth}{0.4pt}% Default \footrulewidth is 0pt
 \rfoot{ \thepage}
 \lfoot{ \@author}
-\cfoot{ \nouppercase{\rightmark} }
+\cfoot{ \nouppercase{\@shorttitle}}
 
 \makeatother
 
@@ -127,8 +123,8 @@
     \addtocounter{page}{-1}%
     \newpage}
 
+%%-----------------------------------------------------------------------------
 \affiliation{Technische Hochschule Ingolstadt}
 \supervisor{Prof. Dr.-Ing. Michael Mecking}
 \supervisorAffiliation{Technische Hochschule Ingolstadt}
 \date{\today}
-%\subtitle{Seminar Paper}
