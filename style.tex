@@ -1,8 +1,9 @@
 %%-----------------------------------------------------------------------------
 %% Technische Hochschule Ingolstadt 
 %%
-%% To be used as style template for seminar papers in the 
-%% E-Faculty Master's Programme "AI Engineering of Autonomous Systems"
+%% To be used as style template for seminar papers in the Bachelor's and
+%% Master's Programmes of the Faculty of Electrical Engineering and
+%% Information Technology
 %% by: Prof. Dr.-Ing. Michael Mecking  
 %%-----------------------------------------------------------------------------
 
@@ -36,27 +37,13 @@
 }
 
 
-\makeatletter
-\def\cleardoublepage{\clearpage\if@twoside \ifodd\c@page\else
-	\hbox{}
-	\vspace*{\fill}
-	\begin{center}
-	\end{center}
-	\vspace{\fill}
-	\thispagestyle{empty}
-	\newpage
-	\if@twocolumn\hbox{}\newpage\fi\fi\fi}
-\makeatother
-
-\clearpage{\pagestyle{empty}\cleardoublepage}
-%\pagestyle{fancy}
 \setlength{\headheight}{25pt}
 
 %% Line spacing used throughout the paper
 \linespread{1.3}
 
 \makeatletter
-\def\@subtitle{\@latex@warning@no@line{No \noexpand\subtitle given}}
+\def\@subtitle{}                        %% optional, printed only if given
 \def\subtitle#1{\gdef\@subtitle{#1}}
 \def\subject#1{\gdef\@subject{#1}}
 \def\@affiliation{\@latex@warning@no@line{No \noexpand\affiliation given}}
@@ -64,6 +51,36 @@
 \def\@supervisor{\@latex@warning@no@line{No \noexpand\supervisor given}}
 \def\supervisor#1{\gdef\@supervisor{#1}}
 \def\supervisorAffiliation#1{\gdef\@supervisorAffiliation{#1}}
+\def\@studydegree{\@latex@warning@no@line{No \noexpand\studydegree given}}
+\def\studydegree#1{\gdef\@studydegree{#1}}
+\def\@programme{\@latex@warning@no@line{No \noexpand\programme given}}
+\def\programme#1{\gdef\@programme{#1}}
+\def\@submitted{\@latex@warning@no@line{No \noexpand\submitted given}}
+\def\submitted#1{\gdef\@submitted{#1}}
+
+%%-----------------------------------------------------------------------------
+%% Language-dependent strings of the titlepage
+%% babel activates the matching set at \begin{document} (english / ngerman)
+\providecommand\captionsenglish{}
+\providecommand\captionsngerman{}
+\addto\captionsenglish{%
+    \def\paperfaculty{Faculty of Electrical Engineering and\\ Information Technology}%
+    \def\papertype{Scientific Seminar}%
+    \def\paperprogramme{\@studydegree's Programme \@programme}%
+    \def\papersupervisor{Supervisor}%
+    \def\papersubmitted{Submitted on}%
+}
+\addto\captionsngerman{%
+    \def\paperfaculty{Fakultät Elektro- und\\ Informationstechnik}%
+    \def\papertype{Fachwissenschaftliches Seminar}%
+    \def\paperprogramme{\@studydegree studiengang \@programme}%   % -> Bachelorstudiengang / Masterstudiengang
+    \def\papersupervisor{Betreuer}%
+    \def\papersubmitted{Abgegeben am}%
+    \def\abstractname{Abstract}%   % Alternative: "Zusammenfassung"
+}
+
+%% horizontal rule filling the remaining width (used on the titlepage)
+\newcommand\titlerulefill{\leaders\hrule height 5.5pt depth -4pt\hfill}
 
 %%-----------------------------------------------------------------------------
 %% Titlepage
@@ -74,11 +91,9 @@
         \vspace*{4ex}
 	    \begin{center}
 		    {\LARGE \textsc{Technische Hochschule Ingolstadt}} \\[3.5ex]
-		    {\Large Faculty of Electrical Engineering and \\
-            Information Technology\\[2ex]
-            \rule[4pt]{1.6in}{1.5pt} \quad Scientific Seminar \quad \rule[4pt]
-                {1.6in}{1.5pt}\\
-		    Master's Programme AI Engineering of Autonomous Systems\\}
+		    {\Large \paperfaculty\\[2ex]
+            \makebox[\linewidth]{\titlerulefill\quad \papertype \quad\titlerulefill}\\
+		    \paperprogramme\\}
 	    \end{center}
         \vspace*{2ex}
         \begin{center}
@@ -86,15 +101,15 @@
         \end{center}
         \vspace*{2ex}
         \begin{center}
-  	        {\huge \textsc{\@subtitle} \\[3ex] }
+  	        \ifx\@subtitle\@empty\else{\huge \textsc{\@subtitle} \\[3ex] }\fi
             {\Large \@author  \\}
         \end{center}
         \vspace*{\fill}
 	    \begin{flushleft}
             {\large
 		    \begin{tabular}{ r l }
-                Supervisor: & \@supervisor \\ 
-                Date: & \today
+                \papersupervisor: & \@supervisor \\ 
+                \papersubmitted: & \@submitted
             \end{tabular}}
 	    \end{flushleft}	
     \end{titlepage}%

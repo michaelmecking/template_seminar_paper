@@ -1,0 +1,26 @@
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.run.xml
+
+# BibTeX
+*.bbl
+*.blg
+*.bbl-SAVE-ERROR
+
+# personal build configuration (everyone builds their own way)
+.latexmkrc
+latexmkrc
+
+# secrets -- never commit access tokens
+*token*.txt
+
+# macOS
+.DS_Store
